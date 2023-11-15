@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+    <!--header-->
+    <%-include('./layouts/header.ejs')-%>
+
+    <body>
+        <!-- Navigation-->
+        <%-include('./layouts/nav-bar.ejs')-%>
+        
+        <!-- Page Header-->
+        <header class="masthead" style="background-image: url('assets/img/4students.jpg')">
+            <div class="container position-relative px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <div class="site-heading">
+                            <h1>Welcome to CBSA</h1>
+                            <span class="subheading">
+                                🌐 Connect & Share 🌐
+                                <p>
+                                    Let's build a community! Engage with fellow students, share your stories, and become a part of our vibrant tapestry. Your voice matters!
+                                    
+                                    Ready to dive in? Start exploring the captivating tales and vibrant buzz that define our university experience!
+                                </p>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Main Content-->
+        <div class="container px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5 justify-content-center">
+                <div class="col-md-10 col-lg-8 col-xl-7">
+                    <!-- Post preview-->
+
+                    <% for(var i = 0; i<blogposts.length; i++){%>
+                    <div class="post-preview">
+                        <a href="/post/<%=blogposts[i]._id%>">
+                            <h2 class="post-title">
+                                <%= blogposts[i].title%>
+                            </h2>
+                            <h3 class="post-subtitle">
+                                <%- blogposts[i].body%>
+                            </h3>
+
+                            <div class="image-container">
+                                <img class="blog-img" src="<%= blogposts[i].image%>" style="max-width: 579px; object-fit:cover;">
+                            </div>
+                        </a>
+                        <p class="post-meta">
+                            Posted by
+                            <a href="#!"><%= blogposts[i].userid.username%></a>
+                            <%= blogposts[i].datePosted.toDateString()%>
+                        </p>
+                    </div>
+                    <%}%>
+                    
+        <!-- Footer-->
+        <%-include('./layouts/footer.ejs')-%>
+        <!--scripts-->
+        <%-include('./layouts/scripts.ejs')-%>
+
+    </body>
+</html>

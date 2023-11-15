@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--header-->
+<%-include('./layouts/header.ejs')-%>
+
+
+<body>
+<!-- Navigation-->
+<%-include('./layouts/nav-bar.ejs')-%>
+<!-- Page Header-->
+<header class="masthead" style="background-image: url('/assets/img/post\ \(1\).jpg')">
+    <div class="container position-relative px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7">
+                <div class="page-heading">
+                    <h1>Create New Post</h1>
+                    <span class="subheading">scroll down</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- Main Content-->
+<main class="mb-4">
+    <div class="container px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">                                        
+            <div>
+                <%if(errors != null && errors.length>0)
+                {%>
+                    <ul>
+                        <%for (var i = 0; i<errors.length; i++){%>
+                            <li style="list-style: none; color: red;"><%= errors[i]%></li>
+                        <%}%>
+                    </ul> 
+                <%}%> 
+
+                <form action="/posts/store" method="POST" enctype="multipart/form-data">
+                    
+                    <div>
+                        <label for="title">title</label>
+                        <input class="form-control" type="text" name="title">
+                    </div>
+                   
+                    <div>
+                        <label for="body">Body</label>
+                        <textarea id="body" class="form-control" name="body" id="" cols="30" rows="10"></textarea>
+                        <script>
+                            $("#body").summernote({
+                                placeholder: 'Hello Notepad',
+                                tabSize: 2,
+                                height: 200
+                            });
+                        </script>
+                    </div>
+
+                    
+                    <div class="control-group">
+                        <div class="form-group floating-label-form-group controls">
+                            <label>Image</label>
+                            <input type="file" class="form-control" id="image"
+                                name="image">
+                        </div>
+                    </div>
+                    <br>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary" id="sendMessageButton">
+                            POST
+                        </button>
+                        
+                    </div>
+                </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<!-- Footer-->
+<%-include('./layouts/footer.ejs')-%>
+
+<!-- scripts-->
+<%-include('./layouts/scripts.ejs')-%>
+
+</body>
+</html>

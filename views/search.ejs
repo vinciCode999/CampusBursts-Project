@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+    <!--header-->
+    <%-include('./layouts/header.ejs')-%>
+
+    
+    <body>
+        <!-- Navigation-->
+        <%-include('./layouts/nav-bar.ejs')-%>
+        <!-- Page Header-->
+        <header class="masthead" style="background-image: url('/assets/img/contact-bg.jpg')">
+            <div class="container position-relative px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <div class="page-heading">
+                            <h1>Search Post</h1>                        
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Main Content-->
+        <main class="mb-4">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">                                        
+                        <div>
+                            <form action="/posts/display" method="POST">
+                                <div>
+                                    <input class="form-control" type="text" placeholder="search by title" name="title" required>
+                                </div>
+                                <input type="submit" value="search" class="btn btn-primary" id="submitButton">
+                                
+                            </form>
+                        </div>
+                           
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- Footer-->
+        <%-include('./layouts/footer.ejs')-%>
+
+        <!-- scripts-->
+        <%-include('./layouts/scripts.ejs')-%>
+        
+    </body>
+</html>
