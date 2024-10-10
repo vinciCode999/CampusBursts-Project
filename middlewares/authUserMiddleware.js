@@ -5,7 +5,7 @@ module.exports = [
   body('password').notEmpty().isAlphanumeric().withMessage('password should be alphanumeric'),
   (req, res, next)=>{
     const errors = validationResult(req)
-    if(!errors.isEmpty()){
+    if(!errors.isEmpty()){    
       console.log(`validation errors: `)
       const errorArray = errors.array()
       console.log(errorArray)

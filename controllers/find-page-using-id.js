@@ -6,6 +6,5 @@ module.exports = async(req, res)=>{
    res.render('post', {
        blogPost //same as blogPost: blogPost
    })
-   console.log( blogPost)
    
 }

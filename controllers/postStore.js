@@ -23,7 +23,6 @@ module.exports = async (req, res) => {
     const imageName = image.name;
     image.mv(path.resolve(__dirname, '../public/assets/img', imageName), async (error) => {
       if (error) {
-        console.error(error);
         req.flash('validationErrors', [`Failed to upload image: ${error}`]);
         return res.redirect('/posts/new');
       }

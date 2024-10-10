@@ -3,7 +3,7 @@ module.exports = (req, res)=>{
   let password = ""
   const data = req.flash('data')[0]
 
-  console.log(data)
+
   if(typeof data != "undefined"){
     username = data.username
     password = data.password
